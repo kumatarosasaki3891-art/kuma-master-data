@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-02T00:00:00Z",
+  "parsers": [
+    {
+      "aiId": "chatgpt",
+      "displayName": "ChatGPT",
+      "format": "json_tree",
+      "rootArrayPath": "$",
+      "mappingProperty": "mapping",
+      "titleProperty": "title",
+      "createTimeProperty": "create_time",
+      "noiseRegexPatterns": []
+    },
+    {
+      "aiId": "meta-muse",
+      "displayName": "Meta Muse",
+      "format": "json_turns_or_text",
+      "turnsArrayProperty": "turns",
+      "roleProperty": "role",
+      "contentProperty": "content",
+      "timestampProperty": "created_at",
+      "threadGroupProperty": "transcript_file",
+      "textLineRegex": "^\\[(\\d{4}-\\d{2}-\\d{2}\\s+\\d{2}:\\d{2}:\\d{2})\\]\\s+(You|Muse AI):\\s*(.*)$",
+      "noiseRegexPatterns": [
+        "^\\[\\[hatch_widget:.*?\\]\\]$",
+        "^\\[image:.*?\\]$"
+      ]
+    }
+  ],
+  "globalStopwords": [
+    "to", "io", "is", "in", "on", "at", "of", "or", "as", "by", "be", "it",
+    "my", "we", "up", "go", "do", "no", "so", "an", "if", "id", "os", "ui",
+    "db", "pc", "com", "org", "net", "http", "https", "www", "html", "body",
+    "head", "meta", "div", "span", "class", "style", "px", "href", "src",
+    "png", "jpg", "jpeg", "webp", "svg", "json", "workspace", "user",
+    "media_library", "image", "files", "Users", "AppData", "Local", "Roaming"
+  ]
+}

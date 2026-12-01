@@ -1,0 +1,52 @@
+name: Publish EasyAiMemorySummary Parser Rules Master
+
+on:
+  pull_request:
+    paths:
+      - "ai-memory/**"
+      - "scripts/validate_ai_memory_parsers.py"
+      - ".github/workflows/publish-ai-memory-master.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "ai-memory/**"
+      - "scripts/validate_ai_memory_parsers.py"
+      - ".github/workflows/publish-ai-memory-master.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validate-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate ai-memory/ai-parsers.json schema and regexes
+        run: python scripts/validate_ai_memory_parsers.py
+
+      - name: Validate JSON format with jq
+        run: jq empty ai-memory/ai-parsers.json
+
+      - name: Publish ai-parsers.json to rolling GitHub Release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ai-memory-master-latest
+        run: |
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" \
+              --title "EasyAiMemorySummary Master Data (Latest)" \
+              --notes "Automated AI parser rules and stopwords master for EasyAiMemorySummary." \
+              --latest=false
+          fi
+
+          gh release upload "$RELEASE_TAG" ai-memory/ai-parsers.json --clobber
