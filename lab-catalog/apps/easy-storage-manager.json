@@ -1,0 +1,12 @@
+{
+  "id": "easy-storage-manager",
+  "name": "簡単収納管理",
+  "series": "store",
+  "icon": "🐿️",
+  "summary": "部屋・棚・収納ボックスの中身をSVGマップと写真で可視化管理",
+  "platforms": ["windows"],
+  "cliSupported": false,
+  "latestVersion": "1.0.0",
+  "releaseUrl": "https://github.com/kumatarosasaki3891-art",
+  "executableName": "EasyStorageManager.exe"
+}

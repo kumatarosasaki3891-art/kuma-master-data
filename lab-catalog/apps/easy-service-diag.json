@@ -1,0 +1,12 @@
+{
+  "id": "easy-service-diag",
+  "name": "簡単サービス診断",
+  "series": "oss",
+  "icon": "🦅",
+  "summary": "ポート・HTTP・DB等のサービス稼働状態をローカルから高速診断",
+  "platforms": ["windows", "linux"],
+  "cliSupported": true,
+  "latestVersion": "1.0.0",
+  "releaseUrl": "https://github.com/kumatarosasaki3891-art",
+  "executableName": "EasyServiceDiag.exe"
+}

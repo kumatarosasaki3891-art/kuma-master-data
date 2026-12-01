@@ -1,0 +1,12 @@
+{
+  "id": "easy-file-transfer",
+  "name": "簡単ファイル転送",
+  "series": "oss",
+  "icon": "🐘",
+  "summary": "QRコードとローカルHTTPサーバーでブラウザ完結の1:1ファイル転送",
+  "platforms": ["windows", "linux"],
+  "cliSupported": true,
+  "latestVersion": "1.0.0",
+  "releaseUrl": "https://github.com/kumatarosasaki3891-art",
+  "executableName": "EasyFileTransfer.exe"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "medium-scale-lab",
+  "name": "中規模構成",
+  "version": "1.0.0",
+  "purposeIds": ["learning-lab", "web-publish"],
+  "targetSummary": "学習・ステージング・負荷分散体験",
+  "minMemoryMb": 6144,
+  "containerCount": 5,
+  "difficulty": 3,
+  "stackSummary": ["Traefik", "Web-1", "Web-2", "Redis", "PostgreSQL"],
+  "requiredPorts": [80, 8080, 6379],
+  "composeTemplate": "services:\n  traefik:\n    image: traefik:v3.2\n    container_name: {{PROJECT_NAME}}-gateway\n    ports:\n      - \"80:80\"\n      - \"8080:8080\"\n    restart: unless-stopped\n  web1:\n    image: nginx:1.27-alpine\n    container_name: {{PROJECT_NAME}}-web1\n    restart: unless-stopped\n  web2:\n    image: nginx:1.27-alpine\n    container_name: {{PROJECT_NAME}}-web2\n    restart: unless-stopped\n  redis:\n    image: redis:7-alpine\n    container_name: {{PROJECT_NAME}}-redis\n    restart: unless-stopped\n  postgres:\n    image: postgres:17-alpine\n    container_name: {{PROJECT_NAME}}-db\n    environment:\n      POSTGRES_DB: labdb\n      POSTGRES_USER: labuser\n      POSTGRES_PASSWORD: {{DB_PASSWORD}}\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n    restart: unless-stopped\nvolumes:\n  pgdata:\n"
+}

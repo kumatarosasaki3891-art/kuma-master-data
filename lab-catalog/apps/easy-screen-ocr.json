@@ -1,0 +1,12 @@
+{
+  "id": "easy-screen-ocr",
+  "name": "簡単画面文字起こし",
+  "series": "store",
+  "icon": "🦝",
+  "summary": "画面範囲選択からローカルOCRで即座にテキスト化",
+  "platforms": ["windows", "linux"],
+  "cliSupported": false,
+  "latestVersion": "1.0.0",
+  "releaseUrl": "https://github.com/kumatarosasaki3891-art",
+  "executableName": "EasyScreenOcr.exe"
+}

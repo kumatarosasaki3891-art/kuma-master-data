@@ -1,0 +1,52 @@
+name: Build and Publish EasyLab Catalog Manifest
+
+on:
+  pull_request:
+    paths:
+      - "lab-catalog/**"
+      - "scripts/build_lab_manifest.py"
+      - ".github/workflows/publish-lab-catalog.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "lab-catalog/**"
+      - "scripts/build_lab_manifest.py"
+      - ".github/workflows/publish-lab-catalog.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate and validate manifest.json
+        run: python scripts/build_lab_manifest.py
+
+      - name: Validate JSON format with jq
+        run: jq empty dist/manifest.json
+
+      - name: Publish manifest.json to rolling GitHub Release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: lab-catalog-latest
+        run: |
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" \
+              --title "EasyLab Platform Catalog (Latest)" \
+              --notes "Automated catalog manifest for EasyLab Platform." \
+              --latest=false
+          fi
+
+          gh release upload "$RELEASE_TAG" dist/manifest.json --clobber

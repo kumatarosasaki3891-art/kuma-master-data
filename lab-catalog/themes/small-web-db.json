@@ -1,0 +1,13 @@
+{
+  "id": "small-web-db",
+  "name": "小規模構成",
+  "version": "1.0.0",
+  "purposeIds": ["personal-dev", "web-publish"],
+  "targetSummary": "個人開発・小規模サービス",
+  "minMemoryMb": 2048,
+  "containerCount": 3,
+  "difficulty": 2,
+  "stackSummary": ["Nginx", "Web", "PostgreSQL"],
+  "requiredPorts": [80, 5432],
+  "composeTemplate": "services:\n  nginx:\n    image: nginx:1.27-alpine\n    container_name: {{PROJECT_NAME}}-nginx\n    ports:\n      - \"80:80\"\n    depends_on:\n      - web\n    restart: unless-stopped\n  web:\n    image: node:22-alpine\n    container_name: {{PROJECT_NAME}}-web\n    command: [\"sh\", \"-c\", \"echo Web starting && sleep infinity\"]\n    depends_on:\n      - postgres\n    restart: unless-stopped\n  postgres:\n    image: postgres:17-alpine\n    container_name: {{PROJECT_NAME}}-db\n    environment:\n      POSTGRES_DB: labdb\n      POSTGRES_USER: labuser\n      POSTGRES_PASSWORD: {{DB_PASSWORD}}\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n    restart: unless-stopped\nvolumes:\n  pgdata:\n"
+}

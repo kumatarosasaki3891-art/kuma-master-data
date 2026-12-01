@@ -1,0 +1,13 @@
+{
+  "id": "minimal-sqlite",
+  "name": "超最小構成",
+  "version": "1.0.0",
+  "purposeIds": ["home-server", "learning-lab"],
+  "targetSummary": "個人利用・学習・検証",
+  "minMemoryMb": 512,
+  "containerCount": 1,
+  "difficulty": 1,
+  "stackSummary": ["App", "SQLite"],
+  "requiredPorts": [8080],
+  "composeTemplate": "services:\n  app:\n    image: alpine:3.20\n    container_name: {{PROJECT_NAME}}-app\n    ports:\n      - \"8080:8080\"\n    volumes:\n      - ./data:/data\n    command: [\"sh\", \"-c\", \"echo Lab minimal ready && sleep infinity\"]\n    restart: unless-stopped\n"
+}

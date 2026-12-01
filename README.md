@@ -1,6 +1,6 @@
 # kuma-master-data
 
-**佐々木熊太郎**が公開しているアプリ群（🐧簡単コンテナ管理、🦅簡単サービス診断、🐯簡単配当日記、🐿️簡単収納管理、🦫簡単自作PC管理 など）のための、読み取り専用マスターデータ（JSON）リポジトリです。
+**佐々木熊太郎**が公開しているアプリ群（🐧簡単コンテナ管理、🦅簡単サービス診断、🐯簡単配当日記、🐿️簡単収納管理、🦫簡単自作PC管理、🧸簡単Lab Platform など）のための、読み取り専用マスターデータ（JSON）リポジトリです。
 
 ## 設計原則
 
@@ -30,17 +30,23 @@ kuma-master-data/
 │   ├── motherboard_master.json # 抽出・検証済みマザーボード仕様マスターデータ
 │   ├── meta.json            # マザーボードマスターの更新日時・件数・スキーマ情報
 │   └── README.md            # 基板追加手順・スキーマ・バリデーション規約
+├── lab-catalog/
+│   ├── apps/                # クマシリーズ各アプリのカタログメタデータ（🧸簡単Lab Platform用）
+│   ├── themes/              # 目的別 Docker Compose テーマ定義（🧸簡単Lab Platform用）
+│   └── README.md            # 配信URL・カタログスキーマ概要
 ├── scripts/
 │   ├── update_penguin.py        # penguin 定期更新スクリプト（Python 標準ライブラリのみ）
 │   ├── update_dividends.py      # dividend 定期更新スクリプト（Gemini API 構造化出力）
 │   ├── dividend_tickers.json    # 配当マスター更新対象のJP/US銘柄リスト
 │   ├── requirements-dividend.txt# dividend 更新スクリプト用依存パッケージ
 │   ├── update_beaver_boards.py  # beaver 基板マスター生成スクリプト（Gemini API 構造化出力）
-│   └── requirements-beaver.txt  # beaver 更新スクリプト用依存パッケージ
+│   ├── requirements-beaver.txt  # beaver 更新スクリプト用依存パッケージ
+│   └── build_lab_manifest.py    # 🧸簡単Lab Platform 用 manifest.json 生成・検証スクリプト
 └── .github/workflows/
     ├── update-penguin.yml       # penguin 週次自動更新ワークフロー（PR 作成）
     ├── update-dividend-data.yml # dividend 週次自動更新ワークフロー（毎週土曜 06:00 JST）
-    └── update-beaver-boards.yml # beaver 手動更新ワークフロー（PR 作成）
+    ├── update-beaver-boards.yml # beaver 手動更新ワークフロー（PR 作成）
+    └── publish-lab-catalog.yml  # lab-catalog-latest タグへの manifest.json 自動公開ワークフロー
 ```
 
 ## スキーマ共通ルール

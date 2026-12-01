@@ -1,0 +1,12 @@
+{
+  "id": "easy-container-manager",
+  "name": "簡単コンテナ管理",
+  "series": "oss",
+  "icon": "🐧",
+  "summary": "Docker / Podmanコンテナの状態確認と基本操作をシンプルに管理",
+  "platforms": ["windows", "linux"],
+  "cliSupported": true,
+  "latestVersion": "1.0.0",
+  "releaseUrl": "https://github.com/kumatarosasaki3891-art",
+  "executableName": "EasyContainerManager.exe"
+}

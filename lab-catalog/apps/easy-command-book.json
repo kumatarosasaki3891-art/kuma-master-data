@@ -1,0 +1,12 @@
+{
+  "id": "easy-command-book",
+  "name": "簡単コマンド帳",
+  "series": "oss",
+  "icon": "🦉",
+  "summary": "よく使うコマンド・スニペットの検索とワンクリックコピー",
+  "platforms": ["windows", "linux"],
+  "cliSupported": true,
+  "latestVersion": "1.0.0",
+  "releaseUrl": "https://github.com/kumatarosasaki3891-art",
+  "executableName": "EasyCommandBook.exe"
+}
