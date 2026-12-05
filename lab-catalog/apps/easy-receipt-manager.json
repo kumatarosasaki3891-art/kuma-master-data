@@ -6,7 +6,7 @@
   "summary": "レシート撮影・OCR解析・家計支出をローカルSQLiteで管理",
   "platforms": ["windows"],
   "cliSupported": false,
-  "latestVersion": "1.0.0",
+  "latestVersion": "1.1.0",
   "releaseUrl": "https://github.com/kumatarosasaki3891-art",
   "executableName": "EasyReceiptManager.exe"
 }

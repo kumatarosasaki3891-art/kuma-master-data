@@ -6,7 +6,7 @@
   "summary": "配当金・株主優待の記録と年間配当予測をローカル管理",
   "platforms": ["windows"],
   "cliSupported": false,
-  "latestVersion": "1.0.0",
+  "latestVersion": "1.1.0",
   "releaseUrl": "https://github.com/kumatarosasaki3891-art",
   "executableName": "EasyDividendDiary.exe"
 }

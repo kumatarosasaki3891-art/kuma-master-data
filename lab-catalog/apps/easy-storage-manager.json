@@ -6,7 +6,7 @@
   "summary": "部屋・棚・収納ボックスの中身をSVGマップと写真で可視化管理",
   "platforms": ["windows"],
   "cliSupported": false,
-  "latestVersion": "1.0.0",
+  "latestVersion": "1.0.4",
   "releaseUrl": "https://github.com/kumatarosasaki3891-art",
   "executableName": "EasyStorageManager.exe"
 }
