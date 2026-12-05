@@ -5,7 +5,7 @@
     {
       "id": "simple-docker-manager",
       "displayName": "簡単コンテナ管理",
-      "latest": "1.2.0",
+      "latest": "1.3.0",
       "storeUrl": "https://sites.google.com/view/kuma-applications/"
     },
     {
@@ -17,7 +17,7 @@
     {
       "id": "easy-room-storage",
       "displayName": "簡単収納管理",
-      "latest": "1.0.3",
+      "latest": "1.0.4",
       "storeUrl": "https://sites.google.com/view/kuma-applications/"
     },
     {
